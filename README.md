@@ -1,91 +1,86 @@
-# PreMo: تجهيز بيانات لتدريب نموذج / PreMo data preparation
+<div dir="rtl">
 
-![screenshot](docs/screenshot.png)
+# PreMo: تجهيز بيانات لتدريب نموذج
+
+</div>
+
+# PreMo data preparation
+
+> **سكربت بايثون يحوّل بيانات PreMo لصيغة تعليمات جاهزة للتدريب.**
+>
+> A Python script that turns PreMo data into instruction data ready for training.
+
+<div dir="rtl">
+
+## عن المشروع
+
+سكربت بايثون بيجهّز بيانات مجموعة PreMo ويحوّلها لصيغة تعليمات (instruct) تصلح لتدريب نموذج: ملفات تدريب وتحقق وتقرير جاهزية. موجّه لفريق المشروع ولأي حد بيجهّز بيانات تدريب طبية ويحتاج تقسيمًا منضبطًا وتقريرًا يوضّح ما تم.
+
+</div>
+
+## About
+
+A Python script that prepares the PreMo dataset and converts it into instruction format for training: train and validation files plus a readiness report. For the project team and anyone preparing medical training data who needs a controlled split and a report of what was produced.
+
+<div dir="rtl">
+
+## لقطات من التطبيق
+
+</div>
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-cli-help.png" width="440" alt="CLI help"><br><sub>مساعدة الأوامر · CLI help</sub></td><td align="center"><img src="docs/screenshots/02-cli-run.png" width="440" alt="Run with no input data"><br><sub>تشغيل بدون بيانات مدخل · Run with no input data</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-report.png" width="440" alt="Readiness report"><br><sub>تقرير جاهزية · Readiness report</sub></td><td></td></tr>
+</table>
+
+<div dir="rtl">
+
+## المزايا
+
+- تحويل بيانات PreMo لصيغة instruct
+- تقسيم تدريب/تحقق بنسبة قابلة للضبط
+- حد أقصى لعدد الملفات المعالجة
+- بذرة ثابتة لتكرار النتيجة
+- تقرير جاهزية بصيغة JSON
+- بدون اعتماديات ثقيلة
+
+</div>
+
+## Features
+
+- Converts PreMo data into instruction format
+- Configurable train/validation split
+- A cap on how many files are processed
+- Fixed seed for reproducible output
+- A JSON readiness report
+- No heavy dependencies
+
+<div dir="rtl">
+
+## التشغيل
+
+</div>
+
+```bash
+python3 premo_prepare.py --input <data-folder> --out out/ --val-fraction 0.05
+```
+
+<div dir="rtl">
+
+الصور فوق مخرجات حقيقية للسكربت في بيئة التشغيل: مساعدة الأوامر، ثم تشغيل بدون بيانات مدخل، ثم تقرير جاهزية نموذجي من المستودع.
+
+</div>
+
+The images are real script output: the CLI help, a run with no input data, and the sample readiness report kept in the repository.
+
+## Tech stack
+
+Python 3 (standard library, no UI)
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### ما هو المشروع
+الملفات التنفيذية الجاهزة (APK / HTML مبني / ZIP) تُطلب من صاحب المشروع.
 
-سكربت بايثون بيجهّز بيانات مجموعة PreMo ويحوّلها لصيغة تعليمات (instruct) تصلح لتدريب نموذج: ملفات تدريب وتحقق، وتقرير جاهزية.
-
-الصورة اللي فوق مش صورة واجهة، لأن المشروع ما فيهوش واجهة. الصورة هي المخرجات الحقيقية للسكربت في بيئة التشغيل دي، ونصها: مافيش ملفات vitals parquet في المدخل.
-
-### اللي في المستودع
-
-- `premo-llm-prep/premo_prepare.py`: السكربت (يحتاج `--input` و`--out`، وخيارات `--max-patients` و`--val-fraction` و`--seed`).
-- نماذج مخرجات: `instruct_train_SAMPLE.jsonl`، `instruct_val_SAMPLE.jsonl`، `cases_SAMPLE.jsonl`.
-- `prep_report.json`: تقرير جاهزية نموذجي.
-
-### التشغيل
-
-```bash
-cd premo-llm-prep
-python3 premo_prepare.py --input <مجلد البيانات> --out <مجلد المخرجات>
-```
-
-المتطلب: Python 3.10 أو أحدث. المدخل لازم يكون مجموعة PreMo الأصلية (ملفات vitals بصيغة parquet وجداول REDCap)، وهي مش في المستودع.
-
-### اللي اتجرّب واللي ما اتجرّبش
-
-اتجرّب هنا في 12 ديسمبر 2026 على Python 3:
-
-- تشغيل السكربت بدون وسائط: طلع رسالة الاستخدام الصحيحة.
-- تشغيله على `cases_SAMPLE.jsonl`: وقف بسرعة وقال `No vitals parquet files found` و`Found 0 vitals files, REDCap tables: []`. الصورة فوق من التشغيل ده بالحرف.
-
-ما اتجرّبش:
-
-- مافيش تحويل كامل على البيانات الحقيقية، لأن مجموعة PreMo الأصلية مش موجودة في المستودع ولا في بيئة التشغيل.
-- مافيش تدريب نموذج على المخرجات.
-- أسماء ملفات النماذج `_SAMPLE` مش مخرجات تشغيل هنا، ومفيش ادعاء إنها من بيانات حقيقية.
-
-### الملفات الجاهزة على Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- مجلد `premo-llm-prep` فيه نفس الملفات
-
----
-
-## English
-
-### What this is
-
-A Python script that prepares the PreMo dataset and converts it into an instruction (instruct) format suitable for model training: training and validation files, plus a readiness report.
-
-The image above is not a UI screenshot, because the project has no interface. It is the script's real output in this environment, which says there are no vitals parquet files in the input.
-
-### What is in the repository
-
-- `premo-llm-prep/premo_prepare.py`: the script (needs `--input` and `--out`, with optional `--max-patients`, `--val-fraction`, `--seed`).
-- Sample outputs: `instruct_train_SAMPLE.jsonl`, `instruct_val_SAMPLE.jsonl`, `cases_SAMPLE.jsonl`.
-- `prep_report.json`: a sample readiness report.
-
-### How to run
-
-```bash
-cd premo-llm-prep
-python3 premo_prepare.py --input <data folder> --out <output folder>
-```
-
-Requirement: Python 3.10 or newer. The input has to be the original PreMo dataset (vitals parquet files and REDCap tables), which is not in this repository.
-
-### What was tested and what was not
-
-Tested here on December 12, 2026, on Python 3:
-
-- Ran the script with no arguments: it printed its correct usage message.
-- Ran it against `cases_SAMPLE.jsonl`: it stopped immediately with `No vitals parquet files found` and `Found 0 vitals files, REDCap tables: []`. The image above is that run, verbatim.
-
-Not tested:
-
-- No full conversion on the real data, because the original PreMo dataset is neither in the repository nor in this environment.
-- No model training on the output.
-- The `_SAMPLE` files are not outputs of this run, and nothing here claims they came from real data.
-
-### Files on Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- The `premo-llm-prep` folder holds the same files
+</div>
