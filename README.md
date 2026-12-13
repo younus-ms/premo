@@ -42,7 +42,7 @@ python3 premo_prepare.py --input <مجلد البيانات> --out <مجلد ا�
 
 ### الملفات الجاهزة على Drive
 
-https://drive.google.com/drive/folders/1fS9QmLc86KwMPlymNAnDtq5DeSofnq_-
+Packaged builds and binaries are available from the project owner.
 
 - مجلد `premo-llm-prep` فيه نفس الملفات
 
@@ -86,6 +86,6 @@ Not tested:
 
 ### Files on Drive
 
-https://drive.google.com/drive/folders/1fS9QmLc86KwMPlymNAnDtq5DeSofnq_-
+Packaged builds and binaries are available from the project owner.
 
 - The `premo-llm-prep` folder holds the same files
