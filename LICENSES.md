@@ -15,7 +15,7 @@
 | The dataset record and its `LICENSE.txt` | Open Data Commons Attribution License (ODC-By) v1.0, <https://opendatacommons.org/licenses/by/1-0/>. The record says: "Please use the data citation shown on the dataset page." |
 | The dataset's own metadata, `ro-crate-metadata.json` | Creative Commons Attribution-NonCommercial-ShareAlike 4.0, <https://creativecommons.org/licenses/by-nc-sa/4.0/> |
 
-These are not the same. Until the dataset owners say which applies, the files in `real_sample/` are offered here only under the stricter terms: give attribution, no commercial use, and share any adaptation under the same terms. A copy of the ODC-By text as published with the dataset is in `premo-llm-prep/real_sample/PreMo-LICENSE-ODC-By.txt`.
+The two are inconsistent within the dataset itself, and users should read both. This repository does not choose between them. A copy of the ODC-By text as published with the dataset is in `premo-llm-prep/real_sample/PreMo-LICENSE-ODC-By.txt`.
 
 ### ODC-By attribution text
 

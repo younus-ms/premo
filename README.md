@@ -109,7 +109,7 @@ python3 premo_prepare.py --input premo_data --out out/ --val-fraction 0.05
 
 **Dataset.** German Mesner, Ian, 2026, "PreMo: A Clinical and Vital Sign Dataset of Very-Low-Birth Weight Infants from 4 Neonatal Intensive Care Units", <https://doi.org/10.18130/V3/KCBTMS>, University of Virginia Dataverse, V1. Copyright University of Virginia Board of Visitors 2026. This is the citation the dataset page asks for.
 
-**Licence note: the dataset states two licences.** The dataset record and its `LICENSE.txt` point to the Open Data Commons Attribution License (ODC-By) v1.0. The dataset's own metadata file (`ro-crate-metadata.json`) states Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0). Until the owners clarify, treat the files in `real_sample/` as available only under the stricter terms: attribution, non-commercial use, share-alike. Full texts and links are in [LICENSES.md](LICENSES.md).
+**Licence note: the dataset states two licences.** The dataset record and its `LICENSE.txt` point to the Open Data Commons Attribution License (ODC-By) v1.0. The dataset's own metadata file (`ro-crate-metadata.json`) states Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0). The two are inconsistent within the dataset itself, and users should read both. This repository does not choose between them. Full texts and links are in [LICENSES.md](LICENSES.md).
 
 **Terms of use of the dataset.** Confidentiality; statistical and research use; no attempt to re-identify any research subject; report any inadvertent identification to the dataset's point of contact.
 
