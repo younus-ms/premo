@@ -22,15 +22,24 @@
 
 A Python script that prepares the PreMo dataset and converts it into instruction format for training: train and validation files plus a readiness report. For the project team and anyone preparing medical training data who needs a controlled split and a report of what was produced.
 
+
 <div dir="rtl">
 
 ## لقطات من التطبيق
 
 </div>
 
+**Real data (de-identified PreMo records) / بيانات حقيقية (سجلات PreMo منزوعة الهوية):**
+
 <table>
-<tr><td align="center"><img src="docs/screenshots/01-cli-help.png" width="440" alt="CLI help"><br><sub>مساعدة الأوامر · CLI help</sub></td><td align="center"><img src="docs/screenshots/02-cli-run.png" width="440" alt="Run on synthetic data"><br><sub>تشغيل على بيانات اصطناعية · Run with no input data</sub></td></tr>
-<tr><td align="center"><img src="docs/screenshots/03-report.png" width="440" alt="A training example"><br><sub>مثال تدريب اصطناعي · A synthetic training example</sub></td><td></td></tr>
+<tr><td align="center"><img src="docs/screenshots/04-real-run.png" width="440" alt="Fetch and prepare run on real PreMo records"><br><sub>حقيقي: تحميل وتجهيز ٩ مرضى · REAL: fetch and prepare, 9 patients</sub></td><td align="center"><img src="docs/screenshots/05-real-example.png" width="440" alt="A real derived training example"><br><sub>حقيقي: مثال تدريب مشتق من سجل حقيقي · REAL: a training example derived from a real record</sub></td></tr>
+</table>
+
+**Synthetic data (random values, not real records) / بيانات اصطناعية (قيم عشوائية، مش سجلات حقيقية):**
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/02-synthetic-run.png" width="440" alt="Run on synthetic data"><br><sub>اصطناعي · SYNTHETIC: run</sub></td><td align="center"><img src="docs/screenshots/03-synthetic-example.png" width="440" alt="A synthetic training example"><br><sub>اصطناعي · SYNTHETIC: a training example</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/01-cli-help.png" width="440" alt="CLI help"><br><sub>مساعدة الأوامر · CLI help</sub></td><td></td></tr>
 </table>
 
 <div dir="rtl">
@@ -55,6 +64,7 @@ A Python script that prepares the PreMo dataset and converts it into instruction
 - A JSON readiness report
 - A fully synthetic data generator, to try the pipeline without real data
 
+
 <div dir="rtl">
 
 ## التشغيل
@@ -65,21 +75,47 @@ A Python script that prepares the PreMo dataset and converts it into instruction
 pip install pandas pyarrow
 cd premo-llm-prep
 
-# try it with synthetic data (no download needed)
+# 1) try it with synthetic data (no download needed)
 python3 make_synthetic_sample.py --out synthetic_input
-python3 premo_prepare.py --input synthetic_input --out sample_output
+python3 premo_prepare.py --input synthetic_input --out synthetic_sample_output
 
-# with the real PreMo files (download them from the UVA Dataverse, doi:10.18130/V3/KCBTMS)
-python3 premo_prepare.py --input <data-folder> --out out/ --val-fraction 0.05
+# 2) run it on real PreMo files, downloaded to your own machine
+python3 fetch_premo.py --out premo_data --patients 9     # about 19 MB; --all is about 11 GB
+python3 premo_prepare.py --input premo_data --out out/ --val-fraction 0.05
 ```
 
 <div dir="rtl">
 
-الصور فوق مخرجات حقيقية للسكربت، لكن على بيانات **اصطناعية بالكامل** ولّدها `make_synthetic_sample.py` (أرقام عشوائية بذرة ثابتة، ولا سجل فيها من بيانات PreMo الحقيقية). بيانات PreMo الحقيقية مش داخل الريبو.
+`fetch_premo.py` بينزّل ملفات PreMo من Dataverse جامعة فيرجينيا على جهازك، والاستشهاد المطلوب مكتوب في أول الملف.
 
 </div>
 
-The images are real script output, but on **fully synthetic sample data** produced by `make_synthetic_sample.py` (random values, fixed seed; no record comes from the real PreMo dataset). The real PreMo data is not in this repository. The attribution line in the output is written by the script on every run and does not mean the sample is PreMo data.
+`fetch_premo.py` downloads the PreMo files from the University of Virginia Dataverse to your machine. The required citation is in the header of the file.
+
+<div dir="rtl">
+
+## البيانات والترخيص والاستشهاد
+
+</div>
+
+## Data, attribution and licences
+
+**Two kinds of sample data are in this repository. They are kept apart and labelled.**
+
+| Folder | What it is |
+|---|---|
+| `premo-llm-prep/real_sample/` | **Real PreMo records, de-identified.** 9 infants, processed by `premo_prepare.py` into `cases_SAMPLE.jsonl`, `instruct_train_SAMPLE.jsonl`, `instruct_val_SAMPLE.jsonl` and `prep_report.json`. Taken from the PreMo dataset below. The dataset calls the data de-identified; this repository does not claim it is anonymous. |
+| `premo-llm-prep/synthetic_sample_output/` | **Synthetic data, not real records.** Made by `make_synthetic_sample.py` (random values, fixed seed, subject numbers 9000001 and up). It exists so the pipeline runs without any download. |
+
+**Dataset.** German Mesner, Ian, 2026, "PreMo: A Clinical and Vital Sign Dataset of Very-Low-Birth Weight Infants from 4 Neonatal Intensive Care Units", <https://doi.org/10.18130/V3/KCBTMS>, University of Virginia Dataverse, V1. Copyright University of Virginia Board of Visitors 2026. This is the citation the dataset page asks for.
+
+**Licence note: the dataset states two licences.** The dataset record and its `LICENSE.txt` point to the Open Data Commons Attribution License (ODC-By) v1.0. The dataset's own metadata file (`ro-crate-metadata.json`) states Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0). Until the owners clarify, treat the files in `real_sample/` as available only under the stricter terms: attribution, non-commercial use, share-alike. Full texts and links are in [LICENSES.md](LICENSES.md).
+
+**Terms of use of the dataset.** Confidentiality; statistical and research use; no attempt to re-identify any research subject; report any inadvertent identification to the dataset's point of contact.
+
+**What this repository did to the data.** `premo_prepare.py` joins the REDCap tables per subject, reduces each vital-sign time series to summary numbers (no raw waveforms), and writes templated instruction text. It is a modification of the data, listed in LICENSES.md.
+
+The code in this repository has no licence file. The data files follow the dataset's terms above.
 
 ## Tech stack
 
