@@ -1,0 +1,20 @@
+{
+  "input": "synthetic_input",
+  "attribution": "Source: PreMo dataset, UVA Dataverse, doi:10.18130/V3/KCBTMS, ODC-By 1.0. De-identified data; statistical/research use only; no re-identification attempts.",
+  "vitals_found": 8,
+  "vitals_processed": 8,
+  "patients_with_clinical": 8,
+  "instruction_examples": {
+    "train": 35,
+    "val": 5
+  },
+  "skipped": [],
+  "errors": [],
+  "redcap_tables": [
+    "demographics",
+    "discharge",
+    "intubation",
+    "metadata",
+    "sepsis"
+  ]
+}
